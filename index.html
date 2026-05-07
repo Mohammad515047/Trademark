@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic URL Data Display</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+        .box { border: 2px solid #4CAF50; padding: 20px; display: inline-block; border-radius: 10px; }
+        .highlight { color: #d9534f; font-weight: bold; font-size: 24px; }
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        <h2>System ID Viewer</h2>
+        <p>The ID fetched from the URL is:</p>
+        <p class="highlight" id="displayId">Loading...</p>
+    </div>
+
+    <script>
+        // 1. Search for parameters in the URL
+        const urlParams = new URLSearchParams(window.location.search);
+        
+        // 2. Get the value of 'id' from the URL
+        const idValue = urlParams.get('id');
+
+        // 3. Display logic
+        if (idValue) {
+            // If ID exists in URL (e.g., ?id=123), show it with the domain
+            document.getElementById('displayId').innerText = "dpdt.gov.bd?id=" + idValue;
+        } else {
+            // Default fallback if no ID is provided in the URL
+            document.getElementById('displayId').innerText = "dpdt.gov.bd?id=53863";
+        }
+    </script> 
+
+</body>
+</html>
