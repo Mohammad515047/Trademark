@@ -33,7 +33,13 @@
             // Default fallback if no ID is provided in the URL
             document.getElementById('displayId').innerText = "dpdt.gov.bd?id=53863";
         }
-    </script> 
+    </script>
+
+    <!-- Vercel Analytics -->
+    <script type="module">
+        import { inject } from 'https://cdn.vercel-insights.com/v1/script.js';
+        inject();
+    </script>
 
 </body>
 </html>
